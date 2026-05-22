@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovtJobs Portal - Latest Government Jobs, Notifications & Admit Cards</title>
+    <meta name="description" content="Find the latest Central & State Government Jobs. Daily alerts for 10th Pass, 12th Pass, Degree, B.Tech, Railway, SSC, UPSC, Banking, and State PSC notifications.">
+    <meta name="keywords" content="Govt Jobs 2026, Government Jobs, Free Job Alert, Railway Jobs, SSC Recruitment, Banking Jobs, 12th Pass Jobs">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GovtJobs Portal - Latest Government Jobs & Notifications">
+    <meta property="og:description" content="Get instant updates on all Indian Government recruitments, exam patterns, syllabi, and results.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        govBlue: {
+                            light: '#2563eb',
+                            DEFAULT: '#1e40af',
+                            dark: '#1e3a8a',
+                        },
+                        govOrange: '#ea580c'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Dynamic SEO Schema Placeholder injection script -->
+    <script type="application/ld+json" id="schema-block"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased transition-colors duration-200">
+
+    <!-- Top Emergency Announcement Ribbon -->
+    <div class="bg-govOrange text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide overflow-hidden whitespace-nowrap">
+        <div class="inline-block animate-pulse">
+            <i class="fas fa-bullhorn mr-2"></i> Mega Update: SSC MTS 2026 Notifications Released! Last Date to Apply: June 30, 2026. Register Now!
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" onclick="window.location.reload();" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-govBlue rounded-lg flex items-center justify-center font-extrabold text-white text-xl shadow-md">
+                    G
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-tight text-govBlue-dark">GovtJobs<span class="text-govOrange">Portal</span></h1>
+                    <p class="text-[10px] text-gray-500 font-medium tracking-wider uppercase">Official Alert Engine</p>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-gray-600">
+                <a href="#" onclick="filterByNav('all')" class="hover:text-govBlue transition flex items-center gap-1"><i class="fas fa-home text-xs"></i> Home</a>
+                <a href="#" onclick="filterByNav('Railway')" class="hover:text-govBlue transition">Railway</a>
+                <a href="#" onclick="filterByNav('SSC')" class="hover:text-govBlue transition">SSC</a>
+                <a href="#" onclick="filterByNav('Banking')" class="hover:text-govBlue transition">Banking</a>
+                <a href="#" onclick="filterByNav('UPSC')" class="hover:text-govBlue transition">UPSC</a>
+                <a href="#" onclick="alert('Community Features Rolling Out Soon!')" class="bg-blue-50 text-govBlue px-3 py-1.5 rounded-md border border-blue-200 hover:bg-govBlue hover:text-white transition flex items-center gap-1">
+                    <i class="fas fa-user-circle"></i> Portal Login
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Dynamic Search Hub Section -->
+    <section class="bg-gradient-to-br from-govBlue-dark via-govBlue to-indigo-900 text-white py-10 px-4 sm:px-6 shadow-inner">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                Find Your Dream Indian Government Career Opportunity
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto">
+                Instantly track active recruitment notifications mapped by exact qualification preferences, state operational segments, and upcoming exams.
+            </p>
+
+            <!-- Search Bar Wrapper Form Component -->
+            <div class="bg-white p-2 rounded-xl shadow-xl border border-blue-400/20 max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-2">
+                    <div class="flex-1 relative">
+                        <i class="fas fa-search text-gray-400 absolute left-3 top-3.5"></i>
+                        <input 
+                            type="text" 
+                            id="globalSearchInput"
+                            class="w-full pl-10 pr-4 py-3 text-gray-900 bg-transparent border-0 focus:ring-0 focus:outline-none text-sm placeholder-gray-400"
+                            placeholder="Enter Post Name, Department, Organization or Location..."
+                        >
+                    </div>
+                    <div class="border-t md:border-t-0 md:border-l border-gray-200 my-1 md:my-2"></div>
+                    <div class="w-full md:w-48">
+                        <select 
+                            id="qualificationSelect"
+                            class="w-full px-3 py-3 text-gray-700 bg-transparent border-0 focus:ring-0 focus:outline-none text-sm font-semibold appearance-none cursor-pointer"
+                        >
+                            <option value="">All Educational Tracks</option>
+                            <option value="10th Pass">10th Pass</option>
+                            <option value="12th Pass">12th Pass</option>
+                            <option value="Diploma">Diploma Jobs</option>
+                            <option value="Degree">Any Degree</option>
+                            <option value="B.Tech">B.Tech / Engineering</option>
+                        </select>
+                    </div>
+                    <button 
+                        onclick="executeEngineSearch()"
+                        class="w-full md:w-auto bg-govOrange hover:bg-orange-600 text-white font-bold text-sm px-6 py-3.5 rounded-lg transition shadow-md flex items-center justify-center gap-2"
+                    >
+                        <i class="fas fa-filter"></i> Search Jobs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Layout Framework Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <!-- Quick Qualification Navigation Cards Grid -->
+        <section class="mb-8">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-4 flex items-center gap-2">
+                <i class="fas fa-graduation-cap text-govOrange"></i> Browse Openings by Eligibility
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                <button onclick="filterByQualification('10th Pass')" class="p-3 bg-white hover:bg-blue-50 border border-gray-200 hover:border-govBlue rounded-xl text-center shadow-sm transition group">
+                    <i class="fas fa-book text-xl text-blue-500 mb-1.5 block group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-bold text-gray-800">10th Pass Jobs</span>
+                </button>
+                <button onclick="filterByQualification('12th Pass')" class="p-3 bg-white hover:bg-blue-50 border border-gray-200 hover:border-govBlue rounded-xl text-center shadow-sm transition group">
+                    <i class="fas fa-book-open text-xl text-indigo-500 mb-1.5 block group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-bold text-gray-800">12th Pass Jobs</span>
+                </button>
+                <button onclick="filterByQualification('Diploma')" class="p-3 bg-white hover:bg-blue-50 border border-gray-200 hover:border-govBlue rounded-xl text-center shadow-sm transition group">
+                    <i class="fas fa-scroll text-xl text-teal-500 mb-1.5 block group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-bold text-gray-800">Diploma Jobs</span>
+                </button>
+                <button onclick="filterByQualification('Degree')" class="p-3 bg-white hover:bg-blue-50 border border-gray-200 hover:border-govBlue rounded-xl text-center shadow-sm transition group">
+                    <i class="fas fa-user-graduate text-xl text-purple-500 mb-1.5 block group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-bold text-gray-800">Degree Jobs</span>
+                </button>
+                <button onclick="filterByQualification('B.Tech')" class="p-3 bg-white hover:bg-blue-50 border border-gray-200 hover:border-govBlue rounded-xl text-center shadow-sm transition group">
+                    <i class="fas fa-laptop-code text-xl text-red-500 mb-1.5 block group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-bold text-gray-800">B.Tech Jobs</span>
+                </button>
+                <button onclick="filterByNav('Work From Home')" class="p-3 bg-white hover:bg-blue-50 border border-gray-200 hover:border-govBlue rounded-xl text-center shadow-sm transition group">
+                    <i class="fas fa-home text-xl text-orange-500 mb-1.5 block group-hover:scale-110 transition"></i>
+                    <span class="text-xs font-bold text-gray-800">WFH Openings</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Left Primary Segment Stream -->
+            <section class="lg:col-span-3 space-y-4">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+                    <h2 id="streamHeading" class="text-xl font-extrabold tracking-tight text-gray-900 flex items-center gap-2">
+                        <span class="w-3 h-6 bg-govBlue inline-block rounded-sm"></span>
+                        Active Job Notifications
+                    </h2>
+                    <span id="jobCountBadge" class="bg-govBlue text-white text-xs font-bold px-2.5 py-1 rounded-full">6 Openings</span>
+                </div>
+
+                <!-- Dynamic Data Insertion Pipeline Node -->
+                <div id="jobStreamContainer" class="space-y-3"></div>
+            </section>
+
+            <!-- Right Fast-Link Sidebar Info Utilities -->
+            <aside class="space-y-6">
+                <!-- Social Channels Action Grid Callouts -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                    <h4 class="font-bold text-sm text-gray-900 tracking-wide uppercase border-b pb-2">Instant Alert Links</h4>
+                    <a href="https://t.me/" target="_blank" class="flex items-center justify-center gap-3 w-full py-2.5 bg-[#229ED9] hover:bg-sky-600 text-white font-bold text-xs rounded-lg shadow-sm transition">
+                        <i class="fab fa-telegram text-base"></i> Join Telegram Channel
+                    </a>
+                    <a href="https://whatsapp.com" target="_blank" class="flex items-center justify-center gap-3 w-full py-2.5 bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-xs rounded-lg shadow-sm transition">
+                        <i class="fab fa-whatsapp text-base"></i> Join WhatsApp Alerts Group
+                    </a>
+                </div>
+
+                <!-- Exam Updates / Admit Card Boards Box widget -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                    <h4 class="font-bold text-sm text-gray-900 tracking-wide uppercase border-b pb-2 flex items-center gap-2">
+                        <i class="fas fa-id-card text-govOrange"></i> Key Resource Pipelines
+                    </h4>
+                    <ul class="divide-y divide-gray-100 text-xs text-gray-700">
+                        <li class="py-2.5 hover:text-govBlue cursor-pointer flex justify-between items-center">
+                            <span><i class="far fa-dot-circle text-govOrange mr-1.5"></i> UPSC Civil Services Admit Card 2026</span>
+                            <span class="text-[10px] bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded">New</span>
+                        </li>
+                        <li class="py-2.5 hover:text-govBlue cursor-pointer flex justify-between items-center">
+                            <span><i class="far fa-dot-circle text-govOrange mr-1.5"></i> Railway RRB NTPC Stage 1 Answer Key</span>
+                            <span class="text-[10px] bg-green-100 text-green-600 font-bold px-1.5 py-0.5 rounded">Active</span>
+                        </li>
+                        <li class="py-2.5 hover:text-govBlue cursor-pointer flex justify-between items-center">
+                            <span><i class="far fa-dot-circle text-govOrange mr-1.5"></i> APPSC Group 2 Preliminary Exam Results</span>
+                            <span class="text-[10px] text-gray-400 font-medium">May 2026</span>
+                        </li>
+                        <li class="py-2.5 hover:text-govBlue cursor-pointer">
+                            <span><i class="far fa-dot-circle text-govOrange mr-1.5"></i> SSC CGL 2026 Revised Syllabus PDF</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Structural Overlay Detail Modal Window Element -->
+    <div id="jobDetailsModal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-100 flex flex-col scale-95 transition-transform duration-300 transform" id="modalWindowContent">
+            <!-- Top Fixed Banner -->
+            <div class="bg-govBlue-dark text-white p-5 sticky top-0 flex justify-between items-start shadow-sm z-10">
+                <div>
+                    <span id="modalOrg" class="text-xs uppercase bg-blue-600 px-2 py-0.5 rounded font-bold tracking-wider"></span>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-black mt-1"></h3>
+                </div>
+                <button onclick="closeModalEngine()" class="text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-lg transition">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Internal Context Area -->
+            <div class="p-6 space-y-6">
+                <!-- Overview Snapshot Attributes Matrix Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200 text-xs sm:text-sm">
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Total Vacancies</p>
+                        <p id="modalVacancies" class="font-extrabold text-gray-900"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Location Pin</p>
+                        <p id="modalLocation" class="font-extrabold text-gray-900"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Application Deadline</p>
+                        <p id="modalDeadline" class="font-extrabold text-red-600"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 font-medium uppercase text-[10px]">Submission Mode</p>
+                        <p id="modalMode" class="font-extrabold text-gray-900"></p>
+                    </div>
+                </div>
+
+                <!-- Structured Overview Tables Grid block -->
+                <div class="space-y-2">
+                    <h4 class="font-bold text-gray-900 text-sm border-b pb-1 flex items-center gap-2">
+                        <i class="fas fa-info-circle text-govBlue"></i> Complete Eligibility Parameters
+                    </h4>
+                    <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 border-b border-gray-200 text-gray-700 font-bold">
+                                    <th class="p-2.5">Parameter Metric</th>
+                                    <th class="p-2.5">Official Requirement Guidelines</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-gray-600 font-medium">
+                                <tr>
+                                    <td class="p-2.5 bg-gray-50 font-bold">Educational Qualifications</td>
+                                    <td id="tableEdu" class="p-2.5"></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 bg-gray-50 font-bold">Pay Scale Salary Band</td>
+                                    <td id="tableSalary" class="p-2.5"></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 bg-gray-50 font-bold">Age Limitations Window</td>
+                                    <td id="tableAge" class="p-2.5"></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 bg-gray-50 font-bold">Selection Process Route</td>
+                                    <td id="tableSelection" class="p-2.5"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Dynamic Short Description block container -->
+                <div class="space-y-1">
+                    <h4 class="font-bold text-gray-900 text-sm border-b pb-1">Brief Summary Details</h4>
+                    <p id="modalSummary" class="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium"></p>
+                </div>
+
+                <!-- Action Button Redirection Containers Layer -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-100">
+                    <a id="actionLinkApply" target="_blank" class="flex-1 bg-govOrange hover:bg-orange-600 text-white font-bold text-center py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fas fa-paper-plane"></i> Apply Online Direct Registration
+                    </a>
+                    <a id="actionLinkPdf" target="_blank" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-center py-3 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fas fa-file-pdf text-red-600"></i> Download Official PDF
+                    </a>
+                    <button onclick="executeModalShareSheet()" class="bg-blue-50 hover:bg-blue-100 text-govBlue font-bold py-3 px-4 rounded-xl transition text-sm">
+                        <i class="fas fa-share-alt"></i> Share Post
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complete Layout Footer Component -->
+    <footer class="bg-gray-900 text-gray-400 text-xs py-10 mt-16 border-t-4 border-govBlue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div class="space-y-3">
+                <h5 class="text-white text-sm font-black tracking-tight">GovtJobs<span class="text-govOrange">Portal</span></h5>
+                <p class="leading-relaxed font-medium">India's leading job alert optimization directory serving central and state level vacancy updates directly to aspirants.</p>
+            </div>
+            <div>
+                <h5 class="text-white text-sm font-bold mb-3 uppercase tracking-wider">Regulatory Information</h5>
+                <ul class="space-y-2 font-medium">
+                    <li><a href="#" class="hover:text-white transition">About Corporate Mission</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Protection Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Disclaimer Terms & Warranties</a></li>
+                    <li><a href="#" class="hover:text-white transition">Contact Portal Desk</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white text-sm font-bold mb-3 uppercase tracking-wider">Disclaimer Note</h5>
+                <p class="leading-relaxed font-medium">GovtJobs Portal is a privately managed educational repository platform. We are not owned by, acting as representatives of, or structurally connected to any official Indian government organizational department.</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-gray-800 text-center font-semibold">
+            &copy; 2026 GovtJobs Portal Hub. Optimized for Mobile Display Form Factors and High Velocity Indexing.
+        </div>
+    </footer>
+
+    <!-- Complete JavaScript System Engine, State Management Data Layer -->
+    <script>
+        // High-Density Struct Dataset representing database arrays locally
+        const MOCK_JOBS_DB = [
+            {
+                id: "rrb-ntpc-2026",
+                title: "RRB NTPC Mega Recruitment 2026",
+                organization: "Railway Recruitment Board (RRB)",
+                postName: "Non-Technical Popular Categories (NTPC)",
+                qualifications: ["12th Pass", "Degree"],
+                categories: ["Railway", "Central Govt Jobs"],
+                totalVacancies: 11558,
+                lastDate: "2026-06-15",
+                salary: "₹19,900 - ₹35,400 Level matrix",
+                ageLimit: "18 - 33 Years as of 01-01-2026",
+                jobLocation: "Pan India (Multiple Railway Zones)",
+                applyMode: "Online",
+                shortDescription: "The Railway Recruitment Board (RRB) has officially authorized opening frameworks for extensive operational posts including commercial apprentices, traffic assistants, goods guards, and senior clerk typists across global zonal routes.",
+                selectionProcess: "Computer Based Test (CBT-1, CBT-2) followed by Document Verification.",
+                applyUrl: "https://www.rrcb.gov.in",
+                pdfUrl: "#"
+            },
+            {
+                id: "ssc-mts-2026",
+                title: "Multi Tasking Staff (MTS) Examination 2026",
+                organization: "Staff Selection Commission (SSC)",
+                postName: "MTS & Havaldar",
+                qualifications: ["10th Pass"],
+                categories: ["SSC", "Central Govt Jobs"],
+                totalVacancies: 8430,
+                lastDate: "2026-06-30",
+                salary: "Pay Band-1 (₹5,200 - ₹20,200) plus Grade Pay ₹1,800",
+                ageLimit: "18 - 25 and 18 - 27 Years per targeted vacancy branch",
+                jobLocation: "All India Locations",
+                applyMode: "Online",
+                shortDescription: "Staff Selection Commission calls for eligible matriculation passed applicants to submit configurations into diverse central ministerial offices and administrative departments within India.",
+                selectionProcess: "Objective Type Computer Based Examination (Single Tier).",
+                applyUrl: "https://ssc.gov.in",
+                pdfUrl: "#"
+            },
+            {
+                id: "sbi-po-2026",
+                title: "Probationary Officers (PO) Recruitment Drive",
+                organization: "State Bank of India (SBI)",
+                postName: "Probationary Officer",
+                qualifications: ["Degree"],
+                categories: ["Banking"],
+                totalVacancies: 2000,
+                lastDate: "2026-06-10",
+                salary: "Starting Basic Pay ₹41,960 with four advance increments",
+                ageLimit: "21 - 30 Years absolute window bounds",
+                jobLocation: "Across India Branches",
+                applyMode: "Online",
+                shortDescription: "SBI invites premium application tracking strings from structural graduates seeking immediate leadership track deployment within management cadres across retail banking grids.",
+                selectionProcess: "Preliminary Examination, Main Objective + Descriptive Phase, Psychometric Test & Personal Interview.",
+                applyUrl: "https://sbi.co.in/careers",
+                pdfUrl: "#"
+            },
+            {
+                id: "upsc-ias-2026",
+                title: "Civil Services Examination (IAS/IFS) 2026",
+                organization: "Union Public Service Commission (UPSC)",
+                postName: "Civil Services Officer Tracks",
+                qualifications: ["Degree"],
+                categories: ["UPSC"],
+                totalVacancies: 1056,
+                lastDate: "2026-06-05",
+                salary: "Level 10 in Pay Matrix (Starting Basic ₹56,100)",
+                ageLimit: "21 - 32 Years with mandated categorical concessions",
+                jobLocation: "All India Postings",
+                applyMode: "Online",
+                shortDescription: "UPSC structurally opens entry pipelines for India's administrative framework branches including Indian Administrative Service, Police Service, and Foreign Service segments.",
+                selectionProcess: "Civil Services Preliminary Screening, Main Written Descriptive Test, and Personality Interview Board Evaluation.",
+                applyUrl: "https://upsc.gov.in",
+                pdfUrl: "#"
+            },
+            {
+                id: "appsc-group1-2026",
+                title: "APPSC Group-I Services Executive Jobs",
+                organization: "Andhra Pradesh Public Service Commission (APPSC)",
+                postName: "Deputy Collector, RTO, Commercial Tax Officer",
+                qualifications: ["Degree"],
+                categories: ["APPSC", "State Jobs"],
+                totalVacancies: 142,
+                lastDate: "2026-07-02",
+                salary: "₹54,060 - ₹1,40,540 Scale structural range",
+                ageLimit: "18 - 42 Years with state policy relaxations",
+                jobLocation: "Andhra Pradesh Stateside",
+                applyMode: "Online",
+                shortDescription: "APPSC opens direct tracking applications inside executive administrative state layers for graduates possessing legal operational tracking variables within Andhra Pradesh.",
+                selectionProcess: "Preliminary Screening Examination followed by Main Conventional Written Evaluation.",
+                applyUrl: "https://psc.ap.gov.in",
+                pdfUrl: "#"
+            },
+            {
+                id: "wfh-data-2026",
+                title: "National Digital Literacy Support Specialists",
+                organization: "Digital India Mission Initiative",
+                postName: "Data Verification Officer",
+                qualifications: ["12th Pass", "Degree"],
+                categories: ["Work From Home"],
+                totalVacancies: 450,
+                lastDate: "2026-06-25",
+                salary: "₹22,000 Consolidated monthly stipend",
+                ageLimit: "18 - 45 Years",
+                jobLocation: "Remote / Work From Home",
+                applyMode: "Online",
+                shortDescription: "Contractual processing desk openings supporting regional multi-language language verification tasks working directly from home infrastructure configurations.",
+                selectionProcess: "Online Skills Evaluation Test and Document Inspection.",
+                applyUrl: "#",
+                pdfUrl: "#"
+            }
+        ];
+
+        let ACTIVE_FILTER_SET = [...MOCK_JOBS_DB];
+        let CHOSEN_ACTIVE_MODAL_OBJECT = null;
+
+        // Initialize Application Stream Display
+        document.addEventListener("DOMContentLoaded", () => {
+            renderJobStreamView(ACTIVE_FILTER_SET);
+        });
+
+        // Pipeline renderer processing rows maps safely inside views 
+        function renderJobStreamView(dataset) {
+            const container = document.getElementById("jobStreamContainer");
+            const badgeCount = document.getElementById("jobCountBadge");
+            container.innerHTML = "";
+            badgeCount.innerText = `${dataset.length} Opening${dataset.length === 1 ? '' : 's'}`;
+
+            if(dataset.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-xl p-12 text-center text-gray-400 font-bold border border-gray-200">
+                        <i class="fas fa-folder-open text-4xl mb-2 text-gray-300 block"></i>
+                        No openings match your active filtering variables.
+                    </div>
+                `;
+                return;
+            }
+
+            dataset.forEach(job => {
+                const row = document.createElement("div");
+                row.className = "bg-white border-l-4 border-govBlue hover:border-govOrange shadow-sm rounded-r-xl p-4 sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-200 hover:shadow-md";
+                
+                const dateParsed = new Date(job.lastDate).toLocaleDateString('en-IN', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+
+                row.innerHTML = `
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-blue-50 text-govBlue text-[10px] font-extrabold px-2.5 py-0.5 rounded border border-blue-100">
+                                ${job.organization}
+                            </span>
+                            ${job.totalVacancies > 5000 ? '<span class="bg-red-50 text-red-600 text-[10px] font-extrabold px-2 py-0.5 rounded border border-red-100"><i class="fas fa-fire"></i> Mega Post</span>' : ''}
+                        </div>
+                        <h4 class="text-base sm:text-lg font-black text-gray-900 tracking-tight hover:text-govBlue cursor-pointer transition" onclick="openDetailsModal('${job.id}')">
+                            ${job.title}
+                        </h4>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 font-medium">
+                            <div><span class="font-bold text-gray-700">Vacancies:</span> ${job.totalVacancies.toLocaleString('en-IN')}</div>
+                            <div><span class="font-bold text-gray-700">Eligibility:</span> ${job.qualifications.join(' / ')}</div>
+                            <div><span class="font-bold text-gray-700">Type:</span> ${job.applyMode}</div>
+                        </div>
+                    </div>
+                    <div class="flex sm:flex-col items-end justify-between w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-gray-100">
+                        <div class="text-left sm:text-right">
+                            <p class="text-[10px] text-gray-400 uppercase tracking-wider font-bold">Apply Threshold</p>
+                            <p class="text-xs font-black text-red-600">${dateParsed}</p>
+                        </div>
+                        <button onclick="openDetailsModal('${job.id}')" class="sm:mt-2.5 bg-govBlue hover:bg-govBlue-dark text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow-sm transition">
+                            View Parameters
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Global Structural Filter Engine Handler
+        function executeEngineSearch() {
+            const query = document.getElementById("globalSearchInput").value.toLowerCase().trim();
+            const qualification = document.getElementById("qualificationSelect").value;
+            
+            document.getElementById("streamHeading").innerHTML = `<span class="w-3 h-6 bg-govOrange inline-block rounded-sm"></span> Search Results Filtered`;
+
+            ACTIVE_FILTER_SET = MOCK_JOBS_DB.filter(job => {
+                const matchesText = !query || 
+                                    job.title.toLowerCase().includes(query) || 
+                                    job.organization.toLowerCase().includes(query) ||
+                                    job.postName.toLowerCase().includes(query);
+                const matchesQual = !qualification || job.qualifications.includes(qualification);
+                return matchesText && matchesQual;
+            });
+
+            renderJobStreamView(ACTIVE_FILTER_SET);
+        }
+
+        // Specific Quick-link Trigger Matrices
+        function filterByQualification(qualString) {
+            document.getElementById("qualificationSelect").value = qualString;
+            document.getElementById("streamHeading").innerHTML = `<span class="w-3 h-6 bg-govBlue inline-block rounded-sm"></span> Filter: Eligibility [${qualString}]`;
+            ACTIVE_FILTER_SET = MOCK_JOBS_DB.filter(job => job.qualifications.includes(qualString));
+            renderJobStreamView(ACTIVE_FILTER_SET);
+        }
+
+        function filterByNav(categoryString) {
+            if(categoryString === 'all') {
+                document.getElementById("streamHeading").innerHTML = `<span class="w-3 h-6 bg-govBlue inline-block rounded-sm"></span> Active Job Notifications`;
+                ACTIVE_FILTER_SET = [...MOCK_JOBS_DB];
+            } else {
+                document.getElementById("streamHeading").innerHTML = `<span class="w-3 h-6 bg-govBlue inline-block rounded-sm"></span> Department: ${categoryString}`;
+                ACTIVE_FILTER_SET = MOCK_JOBS_DB.filter(job => job.categories.includes(categoryString));
+            }
+            renderJobStreamView(ACTIVE_FILTER_SET);
+        }
+
+        // Structural Modal Window Controllers Layer
+        function openDetailsModal(jobId) {
+            const job = MOCK_JOBS_DB.find(j => j.id === jobId);
+            if(!job) return;
+
+            CHOSEN_ACTIVE_MODAL_OBJECT = job;
+            
+            // Map Dynamic text values directly into UI interface DOM targets
+            document.getElementById("modalOrg").innerText = job.organization;
+            document.getElementById("modalTitle").innerText = job.title;
+            document.getElementById("modalVacancies").innerText = job.totalVacancies.toLocaleString('en-IN');
+            document.getElementById("modalLocation").innerText = job.jobLocation;
+            document.getElementById("modalDeadline").innerText = new Date(job.lastDate).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
+            document.getElementById("modalMode").innerText = job.applyMode;
+            
+            document.getElementById("tableEdu").innerText = job.qualifications.join(' / ');
+            document.getElementById("tableSalary").innerText = job.salary;
+            document.getElementById("tableAge").innerText = job.ageLimit;
+            document.getElementById("tableSelection").innerText = job.selectionProcess;
+            document.getElementById("modalSummary").innerText = job.shortDescription;
+
+            document.getElementById("actionLinkApply").href = job.applyUrl;
+            document.getElementById("actionLinkPdf").href = job.pdfUrl;
+
+            // Engine SEO Generation Strategy: Inject Structured Data Schema Markup live when parsing
+            const schemaNode = document.getElementById("schema-block");
+            const structuralJsonLd = {
+                "@context": "https://schema.org",
+                "@type": "JobPosting",
+                "title": job.title,
+                "description": job.shortDescription,
+                "datePosted": "2026-05-01",
+                "validThrough": job.lastDate,
+                "employmentType": "FULL_TIME",
+                "hiringOrganization": {
+                    "@type": "Organization",
+                    "name": job.organization
+                },
+                "jobLocation": {
+                    "@type": "Place",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": job.jobLocation,
+                        "addressCountry": "IN"
+                    }
+                }
+            };
+            schemaNode.text = JSON.stringify(structuralJsonLd);
+
+            // Display UI window container nodes gently
+            const modal = document.getElementById("jobDetailsModal");
+            const modalContent = document.getElementById("modalWindowContent");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modalContent.classList.remove("scale-95");
+                modalContent.classList.add("scale-100");
+            }, 10);
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModalEngine() {
+            const modal = document.getElementById("jobDetailsModal");
+            const modalContent = document.getElementById("modalWindowContent");
+            modalContent.classList.remove("scale-100");
+            modalContent.classList.add("scale-95");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 150);
+            document.body.style.overflow = "auto";
+            CHOSEN_ACTIVE_MODAL_OBJECT = null;
+        }
+
+        // Native System Share Sheet trigger
+        function executeModalShareSheet() {
+            if(!CHOSEN_ACTIVE_MODAL_OBJECT) return;
+            if (navigator.share) {
+                navigator.share({
+                    title: CHOSEN_ACTIVE_MODAL_OBJECT.title,
+                    text: `Check out this opening from ${CHOSEN_ACTIVE_MODAL_OBJECT.organization} on GovtJobs Portal!`,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                alert(`Copy Link to Share: ${window.location.href}\n\nPost: ${CHOSEN_ACTIVE_MODAL_OBJECT.title}`);
+            }
+        }
+    </script>
+</body>
+</html>
